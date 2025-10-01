@@ -6,7 +6,7 @@ import { financialRecords } from '@/lib/data';
 import { format } from 'date-fns';
 import { ArrowDownCircle, ArrowUpCircle, DollarSign } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
-import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Badge } from '@/components/ui/badge';
 
 const totalIncome = financialRecords.filter(r => r.type === 'income').reduce((acc, r) => acc + r.amount, 0);
@@ -105,7 +105,7 @@ export default function FinancePage() {
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[250px] w-full">
               <PieChart>
-                 <Tooltip content={<ChartTooltipContent nameKey="name" />} />
+                 <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
                 <Pie data={expenseChartData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={80} fill="#8884d8" labelLine={false} >
                   {expenseChartData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
