@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   BedDouble,
   FileText,
@@ -7,12 +8,10 @@ import {
   LayoutDashboard,
   ShoppingCart,
   Users,
-  Menu
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Logo } from '@/components/icons/Logo';
 
 type AppLayoutProps = {
   children: ReactNode;
@@ -34,9 +33,12 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
   return (
     <div className="flex h-screen flex-col">
       <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-        <div className="flex items-center gap-2">
-            <Logo className="size-8 text-primary" />
-            <h1 className="text-2xl font-bold text-primary">smile</h1>
+        <div className="flex items-center gap-3">
+            <Image src="https://picsum.photos/seed/user/40/40" alt="User profile" width={40} height={40} className="rounded-full" />
+            <div>
+                <p className="text-sm text-muted-foreground">Shalom,</p>
+                <p className="font-semibold text-primary">User Name</p>
+            </div>
         </div>
       </header>
 
