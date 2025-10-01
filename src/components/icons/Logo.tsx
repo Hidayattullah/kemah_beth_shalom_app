@@ -12,7 +12,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       <g>
         <path
           d="M25,20 a15,15 0 0,1 30,0 l0,60 a15,15 0 0,1 -30,0 l0,-60"
-          fill="hsl(var(--primary))"
+          fill="currentColor"
         />
         <path
           d="M75,20 a15,15 0 0,1 0,30 l-30,0 a15,15 0 0,1 0,-30 z"

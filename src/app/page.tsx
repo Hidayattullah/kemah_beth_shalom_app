@@ -1,12 +1,14 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Calendar, Users } from 'lucide-react';
+import { ArrowRight, Calendar, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import Image from 'next/image';
 
 import { AppLayout } from '@/components/AppLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { financialRecords, guests, residents, scheduledEvents } from '@/lib/data';
+import { Button } from '@/components/ui/button';
 
 const totalRevenue = financialRecords.filter(r => r.type === 'income').reduce((acc, r) => acc + r.amount, 0);
 
@@ -29,73 +31,88 @@ const visitorsChartData = Object.keys(visitorsByMonth).map(month => ({
 const chartConfig = {
   revenue: {
     label: "Revenue",
-    color: "hsl(var(--primary))",
+    color: "hsl(var(--chart-1))",
   },
   visitors: {
     label: "Visitors",
-    color: "hsl(var(--accent))",
+    color: "hsl(var(--chart-2))",
   },
 };
 
 export default function DashboardPage() {
   const [upcomingEventsCount, setUpcomingEventsCount] = useState(0);
   const [newGuestsCount, setNewGuestsCount] = useState(0);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     const now = new Date();
     setUpcomingEventsCount(scheduledEvents.filter(e => e.date > now).length);
     setNewGuestsCount(guests.filter(g => g.visitDate.getMonth() === now.getMonth()).length);
   }, []);
 
+  if (!isClient) {
+    return null;
+  }
 
   return (
-    <AppLayout title="Dashboard">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-            <span className="text-2xl text-primary">Rp</span>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalRevenue.toLocaleString('id-ID')}</div>
-            <p className="text-xs text-muted-foreground">+20.1% from last month</p>
+    <AppLayout title="Do something Great To Help Others">
+      <Button className="w-full md:w-auto rounded-full text-lg py-6 px-8 mb-8 bg-primary hover:bg-primary/90 text-primary-foreground">
+        Donate <ArrowRight className="ml-2"/>
+      </Button>
+
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <Card className="col-span-1 bg-secondary rounded-2xl">
+          <CardContent className="p-4">
+            <h3 className="font-bold text-lg">300+</h3>
+            <p className="text-sm">Successful Campaigns</p>
+            <p className="text-xs mt-2">Upcoming Campaign <ArrowRight className="inline h-3 w-3"/></p>
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Residents</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{residents.length}</div>
-            <p className="text-xs text-muted-foreground">All current residents</p>
+        <Image src="https://picsum.photos/seed/child1/200/200" alt="child photo" width={200} height={200} className="rounded-2xl w-full h-full object-cover" data-ai-hint="poor child" />
+
+        <Card className="col-span-1 bg-accent rounded-2xl">
+          <CardContent className="p-4">
+            <h3 className="font-bold text-lg">2000+</h3>
+            <p className="text-sm">Monthly Donors</p>
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Upcoming Events</CardTitle>
-            <Calendar className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {upcomingEventsCount}
-            </div>
-            <p className="text-xs text-muted-foreground">In the next 30 days</p>
+        
+        <Card className="col-span-1 bg-secondary rounded-2xl">
+          <CardContent className="p-4 flex flex-col items-center justify-center h-full">
+            <p>Education</p>
+            <p>Health</p>
+            <p>Water</p>
+            <p>Support</p>
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">New Guests This Month</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {newGuestsCount}
-            </div>
-            <p className="text-xs text-muted-foreground">Registered this month</p>
+
+        <Card className="col-span-1 bg-secondary/80 rounded-2xl">
+           <CardContent className="p-4">
+            <h3 className="font-bold text-lg">Become a Donor</h3>
+             <ArrowRight className="inline h-4 w-4 mt-2"/>
           </CardContent>
         </Card>
+        
+        <Card className="col-span-1 bg-accent rounded-2xl">
+          <CardContent className="p-4">
+            <h3 className="font-bold text-lg">Hear from our children</h3>
+            <ArrowRight className="inline h-4 w-4 mt-2"/>
+          </CardContent>
+        </Card>
+
+        <Card className="col-span-1 bg-secondary rounded-2xl">
+          <CardContent className="p-4">
+            <h3 className="font-bold text-lg">500+</h3>
+            <p className="text-sm">Incredible Volunteers</p>
+             <ArrowRight className="inline h-4 w-4 mt-2"/>
+          </CardContent>
+        </Card>
+
+        <Image src="https://picsum.photos/seed/child2/200/200" alt="child photo 2" width={200} height={200} className="rounded-2xl w-full h-full object-cover" data-ai-hint="smiling children" />
+
       </div>
+
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
@@ -103,7 +120,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
              <ChartContainer config={chartConfig} className="h-[250px] w-full">
-              <LineChart accessibilityLayer data={revenueData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+              <LineChart data={revenueData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis tickLine={false} axisLine={false} tickMargin={8} />
@@ -119,7 +136,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[250px] w-full">
-               <BarChart accessibilityLayer data={visitorsChartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+               <BarChart data={visitorsChartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis tickLine={false} axisLine={false} tickMargin={8}/>
