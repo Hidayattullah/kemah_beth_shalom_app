@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "resident-1",
+      "description": "Portrait of an elderly man",
+      "imageUrl": "https://images.unsplash.com/photo-1517267667008-3b8018f4b4f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlbGRlcmx5JTIwbWFufGVufDB8fHx8MTc1OTIxODU5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "elderly man"
+    },
+    {
+      "id": "resident-2",
+      "description": "Portrait of an elderly woman",
+      "imageUrl": "https://images.unsplash.com/photo-1616286608358-0e1b143f7d2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlbGRlcmx5JTIwd29tYW58ZW58MHx8fHwxNzU5MzEwNzI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "elderly woman"
+    },
+    {
+      "id": "resident-3",
+      "description": "Portrait of a young boy",
+      "imageUrl": "https://images.unsplash.com/photo-1611695434398-4f4b330623e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx5b3VuZyUyMGJveXxlbnwwfHx8fDE3NTkzMTI2MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "young boy"
+    },
+    {
+      "id": "resident-4",
+      "description": "Portrait of a young girl",
+      "imageUrl": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx5b3VuZyUyMGdpcmx8ZW58MHx8fHwxNzU5MzA0MDg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "young girl"
+    },
+    {
+      "id": "resident-5",
+      "description": "Portrait of a person smiling",
+      "imageUrl": "https://images.unsplash.com/photo-1624486217002-846e654ac969?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzbWlsaW5nJTIwcGVyc29ufGVufDB8fHx8MTc1OTI1NjYxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smiling person"
+    }
+  ]
 }
