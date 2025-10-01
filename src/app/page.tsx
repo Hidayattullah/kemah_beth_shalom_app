@@ -1,4 +1,5 @@
 'use client';
+import { useState, useEffect } from 'react';
 import { BarChart, Calendar, LineChart, Users } from 'lucide-react';
 import { Bar, BarChart as BarChartComponent, CartesianGrid, Line, LineChart as LineChartComponent, Pie, PieChart as PieChartComponent, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
@@ -37,6 +38,16 @@ const chartConfig = {
 };
 
 export default function DashboardPage() {
+  const [upcomingEventsCount, setUpcomingEventsCount] = useState(0);
+  const [newGuestsCount, setNewGuestsCount] = useState(0);
+
+  useEffect(() => {
+    const now = new Date();
+    setUpcomingEventsCount(scheduledEvents.filter(e => e.date > now).length);
+    setNewGuestsCount(guests.filter(g => g.visitDate.getMonth() === now.getMonth()).length);
+  }, []);
+
+
   return (
     <AppLayout title="Dashboard">
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -67,7 +78,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {scheduledEvents.filter(e => e.date > new Date()).length}
+              {upcomingEventsCount}
             </div>
             <p className="text-xs text-muted-foreground">In the next 30 days</p>
           </CardContent>
@@ -79,7 +90,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {guests.filter(g => g.visitDate.getMonth() === new Date().getMonth()).length}
+              {newGuestsCount}
             </div>
             <p className="text-xs text-muted-foreground">Registered this month</p>
           </CardContent>
