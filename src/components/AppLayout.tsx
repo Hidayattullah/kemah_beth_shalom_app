@@ -2,12 +2,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  BedDouble,
-  FileText,
-  Landmark,
   LayoutDashboard,
-  ShoppingCart,
-  Users,
+  ClipboardCheck,
+  BookText,
+  User,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
@@ -19,12 +17,10 @@ type AppLayoutProps = {
 };
 
 const navItems = [
-  { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/guests', icon: Users, label: 'Guests' },
-  { href: '/residents', icon: BedDouble, label: 'Residents' },
-  { href: '/sales', icon: ShoppingCart, label: 'Sales' },
-  { href: '/finance', icon: Landmark, label: 'Finance' },
-  { href: '/reports', icon: FileText, label: 'Reports' },
+  { href: '/', icon: LayoutDashboard, label: 'Home' },
+  { href: '/attendance', icon: ClipboardCheck, label: 'Absen' },
+  { href: '/sop', icon: BookText, label: 'SOP' },
+  { href: '/profile', icon: User, label: 'Profile' },
 ];
 
 export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
@@ -50,8 +46,8 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
           {children}
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-10 border-t bg-background/95 backdrop-blur-sm md:hidden">
-        <div className="grid h-16 grid-cols-6">
+      <nav className="fixed bottom-0 left-0 right-0 z-10 border-t bg-background/95 backdrop-blur-sm">
+        <div className="grid h-16 grid-cols-4">
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} className="flex flex-col items-center justify-center gap-1 text-xs">
               <item.icon className={cn(
