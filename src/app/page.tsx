@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { BarChart, Calendar, LineChart, Users } from 'lucide-react';
-import { Bar, BarChart as BarChartComponent, CartesianGrid, Line, LineChart as LineChartComponent, Pie, PieChart as PieChartComponent, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Calendar, Users } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { AppLayout } from '@/components/AppLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -103,7 +103,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
              <ChartContainer config={chartConfig} className="h-[250px] w-full">
-              <LineChart data={revenueData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+              <LineChart accessibilityLayer data={revenueData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis tickLine={false} axisLine={false} tickMargin={8} />
@@ -119,13 +119,13 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[250px] w-full">
-               <BarChartComponent data={visitorsChartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+               <BarChart accessibilityLayer data={visitorsChartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
                 <YAxis tickLine={false} axisLine={false} tickMargin={8}/>
                 <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                 <Bar dataKey="visitors" fill="var(--color-visitors)" radius={4} />
-              </BarChartComponent>
+              </BarChart>
             </ChartContainer>
           </CardContent>
         </Card>
