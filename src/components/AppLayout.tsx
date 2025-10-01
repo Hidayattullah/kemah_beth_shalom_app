@@ -38,9 +38,6 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
             <Logo className="size-8 text-primary" />
             <h1 className="text-2xl font-bold text-primary">smile</h1>
         </div>
-        <button className="md:hidden">
-            <Menu className="h-6 w-6" />
-        </button>
       </header>
 
       <main className="flex-1 overflow-y-auto p-4 sm:p-6 mb-16">
