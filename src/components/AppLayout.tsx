@@ -30,12 +30,15 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
     <div className="flex min-h-screen flex-col">
       <div className="flex flex-1 flex-col">
         {pathname === '/' && (
-           <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background px-4 sm:px-6">
-              <div className="flex items-center gap-3">
-                  <Image src="https://picsum.photos/seed/user/40/40" alt="User profile" width={40} height={40} className="rounded-full" />
+           <header className="relative flex h-16 shrink-0 items-center justify-between overflow-hidden bg-primary px-4 text-primary-foreground sm:px-6">
+             <div className="absolute inset-0 z-0 opacity-10">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse"><path fill="white" d="M20 20h2v2h-2zM0 40h2v2H0zM40 40h2v2h-2zM20 60h2v2h-2zM0 80h2v2H0zM40 80h2v2h-2zM60 20h2v2h-2zM80 40h2v2h-2zM60 60h2v2h-2z"></path></pattern></defs><rect fill="url(#p)" width="100%" height="100%"></rect></svg>
+             </div>
+              <div className="relative z-10 flex items-center gap-3">
+                  <Image src="https://picsum.photos/seed/user/40/40" alt="User profile" width={40} height={40} className="rounded-full border-2 border-white/50" />
                   <div>
-                      <p className="text-sm text-muted-foreground">Shalom,</p>
-                      <p className="font-semibold text-primary">User Name</p>
+                      <p className="text-sm text-primary-foreground/80">Shalom,</p>
+                      <p className="font-semibold">User Name</p>
                   </div>
               </div>
           </header>
