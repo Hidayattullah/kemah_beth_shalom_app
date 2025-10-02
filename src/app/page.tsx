@@ -13,17 +13,14 @@ import { AppLayout } from '@/components/AppLayout';
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 
 const managementItems = [
-  { href: '/guests', icon: Users, label: 'Guests', description: 'Manage visitor information' },
-  { href: '/residents', icon: Home, label: 'Residents', description: 'Resident profiles and records' },
-  { href: '/sales', icon: TrendingUp, label: 'Sales', description: 'Track sales of goods' },
-  { href: '/finance', icon: DollarSign, label: 'Finance', description: 'Income and expense tracking' },
-  { href: '/reports', icon: FileText, label: 'Reports', description: 'Generate custom reports' },
+  { href: '/guests', icon: Users, label: 'Guests' },
+  { href: '/residents', icon: Home, label: 'Residents' },
+  { href: '/sales', icon: TrendingUp, label: 'Sales' },
+  { href: '/finance', icon: DollarSign, label: 'Finance' },
+  { href: '/reports', icon: FileText, label: 'Reports' },
 ];
 
 export default function DashboardPage() {
@@ -31,19 +28,14 @@ export default function DashboardPage() {
     <AppLayout>
         <Card className="rounded-3xl">
             <CardContent className="pt-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
                     {managementItems.map((item) => (
-                        <Link href={item.href} key={item.href} className="block hover:shadow-lg transition-shadow rounded-lg">
-                            <Card className="h-full flex flex-col hover:bg-card/80 transition-colors">
-                                <CardHeader className="flex flex-row items-center gap-4">
-                                    <div className="bg-primary/10 p-3 rounded-lg">
-                                        <item.icon className="w-6 h-6 text-primary" />
-                                    </div>
-                                    <div>
-                                        <CardTitle className="text-xl font-headline">{item.label}</CardTitle>
-                                        <CardDescription>{item.description}</CardDescription>
-                                    </div>
-                                </CardHeader>
+                        <Link href={item.href} key={item.href} className="block">
+                            <Card className="h-full flex flex-col items-center justify-center p-4 hover:bg-card/80 transition-colors text-center">
+                                <div className="bg-primary/10 p-3 rounded-lg mb-2">
+                                    <item.icon className="w-6 h-6 text-primary" />
+                                </div>
+                                <h3 className="text-sm font-semibold font-headline">{item.label}</h3>
                             </Card>
                         </Link>
                     ))}
