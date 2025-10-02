@@ -27,27 +27,30 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
   const pathname = usePathname();
 
   return (
-    <div className="flex h-screen flex-col">
-      {pathname === '/' && (
-         <header className="flex h-16 items-center justify-between border-b bg-background px-4 sm:px-6">
-            <div className="flex items-center gap-3">
-                <Image src="https://picsum.photos/seed/user/40/40" alt="User profile" width={40} height={40} className="rounded-full" />
-                <div>
-                    <p className="text-sm text-muted-foreground">Shalom,</p>
-                    <p className="font-semibold text-primary">User Name</p>
-                </div>
+    <div className="flex min-h-screen flex-col">
+      <div className="flex flex-1 flex-col">
+        {pathname === '/' && (
+           <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background px-4 sm:px-6">
+              <div className="flex items-center gap-3">
+                  <Image src="https://picsum.photos/seed/user/40/40" alt="User profile" width={40} height={40} className="rounded-full" />
+                  <div>
+                      <p className="text-sm text-muted-foreground">Shalom,</p>
+                      <p className="font-semibold text-primary">User Name</p>
+                  </div>
+              </div>
+          </header>
+        )}
+
+
+        <main className="flex-1 p-4 sm:p-6">
+            <div className="mb-4">
+                <h1 className="text-3xl font-bold text-primary">{title}</h1>
+                <p className="text-muted-foreground">Small changes make a big impact on people's lives.</p>
             </div>
-        </header>
-      )}
+            {children}
+        </main>
+      </div>
 
-
-      <main className="flex-1 overflow-y-auto p-4 sm:p-6 mb-16">
-          <div className="mb-4">
-              <h1 className="text-3xl font-bold text-primary">{title}</h1>
-              <p className="text-muted-foreground">Small changes make a big impact on people's lives.</p>
-          </div>
-          {children}
-      </main>
 
       <nav className="fixed bottom-0 left-0 right-0 z-10 border-t bg-background/95 backdrop-blur-sm">
         <div className="grid h-16 grid-cols-4">
