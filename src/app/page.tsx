@@ -29,7 +29,7 @@ const managementItems = [
 export default function DashboardPage() {
   return (
     <AppLayout title="Dashboard">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 rounded-lg">
             {managementItems.map((item) => (
                 <Link href={item.href} key={item.href} className="block hover:shadow-lg transition-shadow rounded-lg">
                     <Card className="h-full flex flex-col hover:bg-card/80 transition-colors">

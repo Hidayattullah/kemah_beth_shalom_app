@@ -46,10 +46,12 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
 
 
         <main className="flex-1 p-4 sm:p-6">
-            <div className="mb-4">
-                <h1 className="text-3xl font-bold text-primary">{title}</h1>
-                <p className="text-muted-foreground">Small changes make a big impact on people's lives.</p>
-            </div>
+            {pathname !== '/' && (
+              <div className="mb-4">
+                  <h1 className="text-3xl font-bold text-primary">{title}</h1>
+                  <p className="text-muted-foreground">Small changes make a big impact on people's lives.</p>
+              </div>
+            )}
             {children}
         </main>
       </div>
