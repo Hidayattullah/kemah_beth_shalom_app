@@ -28,24 +28,28 @@ const managementItems = [
 
 export default function DashboardPage() {
   return (
-    <AppLayout title="Dashboard">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 rounded-lg">
-            {managementItems.map((item) => (
-                <Link href={item.href} key={item.href} className="block hover:shadow-lg transition-shadow rounded-lg">
-                    <Card className="h-full flex flex-col hover:bg-card/80 transition-colors">
-                        <CardHeader className="flex flex-row items-center gap-4">
-                            <div className="bg-primary/10 p-3 rounded-lg">
-                                <item.icon className="w-6 h-6 text-primary" />
-                            </div>
-                            <div>
-                                <CardTitle className="text-xl font-headline">{item.label}</CardTitle>
-                                <CardDescription>{item.description}</CardDescription>
-                            </div>
-                        </CardHeader>
-                    </Card>
-                </Link>
-            ))}
-        </div>
+    <AppLayout>
+        <Card>
+            <CardContent className="pt-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {managementItems.map((item) => (
+                        <Link href={item.href} key={item.href} className="block hover:shadow-lg transition-shadow rounded-lg">
+                            <Card className="h-full flex flex-col hover:bg-card/80 transition-colors">
+                                <CardHeader className="flex flex-row items-center gap-4">
+                                    <div className="bg-primary/10 p-3 rounded-lg">
+                                        <item.icon className="w-6 h-6 text-primary" />
+                                    </div>
+                                    <div>
+                                        <CardTitle className="text-xl font-headline">{item.label}</CardTitle>
+                                        <CardDescription>{item.description}</CardDescription>
+                                    </div>
+                                </CardHeader>
+                            </Card>
+                        </Link>
+                    ))}
+                </div>
+            </CardContent>
+        </Card>
     </AppLayout>
   );
 }
