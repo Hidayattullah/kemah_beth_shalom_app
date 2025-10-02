@@ -36,6 +36,7 @@ const chartConfig = expenseChartData.reduce((acc, item, index) => {
 export default function FinancePage() {
   return (
     <AppLayout title="Financial Tracking">
+        <div className="p-4 sm:p-6">
       <div className="grid gap-6 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -115,6 +116,7 @@ export default function FinancePage() {
             </ChartContainer>
           </CardContent>
         </Card>
+      </div>
       </div>
     </AppLayout>
   );
