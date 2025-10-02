@@ -27,7 +27,7 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
   const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-primary">
       <div className="flex flex-1 flex-col">
         {pathname === '/' && (
            <header className="relative flex h-16 shrink-0 items-center justify-between overflow-hidden bg-primary px-4 text-primary-foreground sm:px-6">
@@ -48,7 +48,7 @@ export function AppLayout({ children, title = 'Dashboard' }: AppLayoutProps) {
         <main className="flex-1 p-4 sm:p-6">
             {pathname !== '/' && (
               <div className="mb-4">
-                  <h1 className="text-3xl font-bold text-primary">{title}</h1>
+                  <h1 className="text-3xl font-bold text-primary-foreground">{title}</h1>
                   <p className="text-muted-foreground">Small changes make a big impact on people's lives.</p>
               </div>
             )}
